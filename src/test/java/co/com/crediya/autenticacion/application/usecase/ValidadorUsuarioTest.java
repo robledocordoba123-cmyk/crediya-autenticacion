@@ -8,9 +8,12 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.catchThrowableOfType;
 
 class ValidadorUsuarioTest {
 
@@ -26,11 +29,10 @@ class ValidadorUsuarioTest {
     void rechazaCamposObligatoriosVacios() {
         Usuario sinDatos = new Usuario(null, " ", null, null, null, null, "", null);
 
-        assertThatThrownBy(() -> validador.validar(sinDatos))
-                .isInstanceOf(DatosInvalidosException.class)
-                .extracting(ex -> ((DatosInvalidosException) ex).getErrores())
-                .asList()
-                .hasSize(4);
+        DatosInvalidosException ex = catchThrowableOfType(DatosInvalidosException.class,
+                () -> validador.validar(sinDatos));
+
+        assertThat(ex.getErrores()).hasSize(4);
     }
 
     @ParameterizedTest
@@ -39,7 +41,7 @@ class ValidadorUsuarioTest {
         assertThatThrownBy(() -> validador.validar(usuario(correo, new BigDecimal("2000000"))))
                 .isInstanceOf(DatosInvalidosException.class)
                 .hasFieldOrPropertyWithValue("errores",
-                        java.util.List.of("El correo_electronico no tiene un formato valido"));
+                        List.of("El correo_electronico no tiene un formato valido"));
     }
 
     @ParameterizedTest

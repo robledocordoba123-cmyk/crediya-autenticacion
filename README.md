@@ -58,6 +58,7 @@ Respuestas:
 |--------|--------|
 | 201 | El usuario se registró |
 | 400 | Faltan datos, el formato es incorrecto o el salario está fuera de rango |
+| 404 / 405 | La ruta no existe o se usa otro método (por ejemplo GET) |
 | 409 | El correo ya existe |
 | 500 | Error inesperado (el usuario recibe un mensaje controlado) |
 

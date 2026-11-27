@@ -4,6 +4,8 @@ import co.com.crediya.autenticacion.domain.model.Usuario;
 import co.com.crediya.autenticacion.infrastructure.entrypoint.rest.dto.RegistrarUsuarioRequest;
 import co.com.crediya.autenticacion.infrastructure.entrypoint.rest.dto.UsuarioResponse;
 
+import java.util.Locale;
+
 final class UsuarioMapper {
 
     private UsuarioMapper() {
@@ -26,6 +28,6 @@ final class UsuarioMapper {
     }
 
     private static String limpiarCorreo(String correo) {
-        return correo == null ? null : correo.trim().toLowerCase();
+        return correo == null ? null : correo.trim().toLowerCase(Locale.ROOT);
     }
 }

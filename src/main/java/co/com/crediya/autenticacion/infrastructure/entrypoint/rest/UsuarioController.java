@@ -41,7 +41,7 @@ public class UsuarioController {
     @ApiResponse(responseCode = "409", description = "El correo ya esta registrado",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     public Mono<UsuarioResponse> registrar(@RequestBody RegistrarUsuarioRequest request) {
-        log.info("Solicitud de registro recibida para {}", request.correoElectronico());
+        log.info("Solicitud de registro de usuario recibida");
         return registrarUsuarioUseCase.registrar(UsuarioMapper.aDominio(request))
                 .map(UsuarioMapper::aRespuesta);
     }

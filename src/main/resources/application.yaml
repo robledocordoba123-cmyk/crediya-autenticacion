@@ -2,7 +2,7 @@ spring:
   application:
     name: autenticacion
   r2dbc:
-    url: r2dbc:h2:file:///./data/autenticacion;DATABASE_TO_LOWER=TRUE
+    url: r2dbc:h2:file:///./data/autenticacion;DATABASE_TO_LOWER=TRUE;WRITE_DELAY=0
     username: sa
     password:
   sql:
