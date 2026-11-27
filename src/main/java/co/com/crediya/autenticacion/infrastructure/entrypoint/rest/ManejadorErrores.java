@@ -6,9 +6,12 @@ import co.com.crediya.autenticacion.infrastructure.entrypoint.rest.dto.ErrorResp
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.server.ServerWebInputException;
 
 import java.util.List;
@@ -38,6 +41,17 @@ public class ManejadorErrores {
         log.warn("Cuerpo de la peticion invalido: {}", ex.getReason());
         return ErrorResponse.de(HttpStatus.BAD_REQUEST.value(),
                 "La peticion tiene datos con formato incorrecto (revisa fechas y numeros)", List.of());
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<ErrorResponse> errorDeRuta(ResponseStatusException ex) {
+        HttpStatusCode estado = ex.getStatusCode();
+        log.warn("Peticion no atendida: {} {}", estado.value(), ex.getReason());
+        String mensaje = estado.value() == HttpStatus.METHOD_NOT_ALLOWED.value()
+                ? "Metodo no permitido para esta ruta"
+                : "El recurso solicitado no existe";
+        return ResponseEntity.status(estado)
+                .body(ErrorResponse.de(estado.value(), mensaje, List.of()));
     }
 
     @ExceptionHandler(Exception.class)

@@ -69,6 +69,15 @@ class UsuarioControllerTest {
                 .jsonPath("$.estado").isEqualTo(400);
     }
 
+    @Test
+    void devuelve405SiSeUsaOtroMetodo() {
+        client.get().uri(URL)
+                .exchange()
+                .expectStatus().isEqualTo(405)
+                .expectBody()
+                .jsonPath("$.mensaje").isEqualTo("Metodo no permitido para esta ruta");
+    }
+
     private WebTestClient.ResponseSpec enviar(String json) {
         return client.post().uri(URL)
                 .contentType(MediaType.APPLICATION_JSON)
