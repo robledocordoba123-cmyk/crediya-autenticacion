@@ -31,7 +31,7 @@ public class ManejadorErrores {
     @ExceptionHandler(CorreoYaRegistradoException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public ErrorResponse correoRepetido(CorreoYaRegistradoException ex) {
-        log.warn(ex.getMessage());
+        log.warn("Registro rechazado: el correo ya esta registrado");
         return ErrorResponse.de(HttpStatus.CONFLICT.value(), ex.getMessage(), List.of());
     }
 
