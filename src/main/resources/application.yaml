@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: autenticacion
+  r2dbc:
+    url: r2dbc:h2:file:///./data/autenticacion;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+
+server:
+  port: 8080
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    co.com.crediya: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  r2dbc:
+    url: r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:crediya}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
